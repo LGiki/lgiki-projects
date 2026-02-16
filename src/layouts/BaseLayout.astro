@@ -1,0 +1,123 @@
+---
+/**
+ * BaseLayout.astro
+ * Root HTML shell shared across all pages.
+ * Loads global styles, web fonts, and sets meta tags.
+ */
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string[];
+  ogImage?: string;
+  ogType?: string;
+  canonicalUrl?: string;
+  noindex?: boolean;
+}
+
+import "../styles/global.css";
+
+const {
+  title = "LGiki Projects",
+  description = "A curated showcase of personal open-source projects and developer tools by LGiki.",
+  keywords = ["LGiki", "developer", "projects", "open source", "web development", "React", "TypeScript", "Astro", "browser extension"],
+  ogImage = "/og-image.png",
+  ogType = "website",
+  canonicalUrl = "https://projects.lgiki.net",
+  noindex = false,
+} = Astro.props;
+
+import '@fontsource-variable/space-grotesk';
+
+const siteUrl = "https://projects.lgiki.net";
+const fullOgImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+const siteTitle = "LGiki Projects";
+const fullTitle = title === siteTitle ? title : `${title} | ${siteTitle}`;
+const authorName = "LGiki";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(', ')} />
+    <meta name="author" content={authorName} />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="sitemap" type="application/xml" title="Sitemap" href={`${siteUrl}/sitemap.xml`} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullOgImageUrl} />
+    <meta property="og:image:alt" content={`Screenshot of ${fullTitle}`} />
+    <meta property="og:site_name" content={siteTitle} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:author" content={authorName} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImageUrl} />
+    <meta name="twitter:image:alt" content={`Screenshot of ${fullTitle}`} />
+    <meta name="twitter:creator" content="@lgiki" />
+
+    <link rel="dns-prefetch" href="https://github.com" />
+    <link rel="dns-prefetch" href="https://lgiki.net" />
+
+    <script type="application/ld+json" is:inline>
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "LGiki Projects",
+        "url": "https://projects.lgiki.net",
+        "description": "A curated showcase of personal open-source projects and developer tools by LGiki",
+        "author": {
+          "@type": "Person",
+          "name": "LGiki",
+          "url": "https://lgiki.net",
+          "sameAs": [
+            "https://github.com/lgiki"
+          ]
+        }
+      }
+    </script>
+
+    <script is:inline>
+      (() => {
+        const storageKey = "lgiki-theme-mode";
+        const validModes = new Set(["auto", "light", "dark"]);
+
+        let mode = "auto";
+        try {
+          const storedMode = localStorage.getItem(storageKey);
+          if (storedMode && validModes.has(storedMode)) {
+            mode = storedMode;
+          }
+        } catch {
+        }
+
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const resolvedTheme = mode === "auto" ? (prefersDark ? "dark" : "light") : mode;
+
+        document.documentElement.dataset.themeMode = mode;
+        document.documentElement.dataset.theme = resolvedTheme;
+
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute("content", resolvedTheme === "dark" ? "#0a0a0f" : "#f6f7fb");
+        }
+      })();
+    </script>
+  </head>
+  <body class="font-['Space_Grotesk_Variable'] antialiased">
+    <slot />
+  </body>
+</html>

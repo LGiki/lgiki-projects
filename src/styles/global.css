@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  text-autospace: normal;
+  color-scheme: light;
+  --background: #f6f7fb;
+  --background-secondary: #ffffff;
+  --foreground: #12141c;
+  --card: #ffffff;
+  --card-foreground: #181b24;
+  --border: #d8deeb;
+  --border-hover: #bcc8df;
+  --muted: #eef2fa;
+  --muted-foreground: #5d6679;
+  --accent: #6366f1;
+  --accent-foreground: #ffffff;
+
+  /* Vibrant palette */
+  --color-indigo: #6366f1;
+  --color-rose: #f43f5e;
+  --color-amber: #f59e0b;
+  --color-emerald: #10b981;
+  --color-cyan: #06b6d4;
+  --color-fuchsia: #d946ef;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f6f7fb;
+  --background-secondary: #ffffff;
+  --foreground: #12141c;
+  --card: #ffffff;
+  --card-foreground: #181b24;
+  --border: #d8deeb;
+  --border-hover: #bcc8df;
+  --muted: #eef2fa;
+  --muted-foreground: #5d6679;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0a0f;
+  --background-secondary: #12121a;
+  --foreground: #f0f0f5;
+  --card: #14141e;
+  --card-foreground: #e8e8f0;
+  --border: #1e1e2e;
+  --border-hover: #2a2a3e;
+  --muted: #16161f;
+  --muted-foreground: #8888a0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --background: #0a0a0f;
+    --background-secondary: #12121a;
+    --foreground: #f0f0f5;
+    --card: #14141e;
+    --card-foreground: #e8e8f0;
+    --border: #1e1e2e;
+    --border-hover: #2a2a3e;
+    --muted: #16161f;
+    --muted-foreground: #8888a0;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans leading-relaxed;
+    margin: 0;
+    padding: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-indigo);
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
