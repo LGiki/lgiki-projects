@@ -14,6 +14,10 @@ A minimal, fast static site built with [Astro](https://astro.build) to showcase 
 - **[Lucide Icons](https://lucide.dev/)** - Beautiful icons
 - **[Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk)** - Variable font
 
+## Screenshot
+
+![](https://github.com/user-attachments/assets/0eecffaa-6e4e-4dc3-a3da-19ebc10fcaab)
+
 ## Development
 
 ### Prerequisites
